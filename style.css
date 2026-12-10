@@ -253,19 +253,31 @@ table tr td:last-child {
 }
 
 .download-links a { display: inline-flex; align-items: center; }
-.download-links a img { width: 150px; height: auto; }
+.download-links {
+    --badge-w: 160px;
+    --badge-h: 48px;
+    --badge-r: 7px;
+}
+
+.download-links a img {
+    display: block;
+    width: var(--badge-w);
+    height: var(--badge-h);
+    object-fit: fill;
+    border-radius: var(--badge-r);
+}
 
 .text-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 150px;
-    height: 44px;
+    width: var(--badge-w, 160px);
+    height: var(--badge-h, 48px);
     background-color: #000;
     color: #fff;
     border: 1px solid #a6a6a6;
-    border-radius: 8px;
+    border-radius: var(--badge-r, 7px);
     font-weight: 500;
     font-size: 1rem;
     letter-spacing: 0.3px;
@@ -280,13 +292,13 @@ table tr td:last-child {
     align-items: center;
     gap: 8px;
     box-sizing: border-box;
-    width: 150px;
-    aspect-ratio: 560 / 168;
+    width: var(--badge-w, 160px);
+    height: var(--badge-h, 48px);
     padding: 0 12px;
     background-color: #000;
     color: #fff;
     border: 1px solid #a6a6a6;
-    border-radius: 10px;
+    border-radius: var(--badge-r, 7px);
     text-decoration: none;
 }
 
@@ -314,7 +326,6 @@ table tr td:last-child {
 
 .play-badge:hover { opacity: 0.85; }
 
-.play-badge.soon { width: auto; }
 .play-badge.soon:hover { opacity: 1; }
 
 .carousel-container {
