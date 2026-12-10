@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unlimited Radio</title>
     <meta name="description"
-        content="Unlimited Radio generates instrumental music on your device and plays offline. Listen to synthwave, psychedelic rock, Berlin school and lofi hip-hop. Free on iPhone and iPad.">
+        content="Unlimited Radio is an 80s car radio whose music is composed on your device as it plays: 23 stations, from lofi and bossa to synthwave and symphony. Free on iPhone and iPad and in your browser; coming soon to the Mac.">
     <link rel="icon" href="icon.png">
     <meta name="theme-color" content="#111111">
 
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Unlimited Radio">
     <meta property="og:description"
-        content="Generated instrumental music that plays offline on your iPhone or iPad. Free, with no account or ads.">
+        content="An 80s car radio whose music is composed on your device as it plays. Free, with no account or ads.">
     <meta property="og:image" content="https://curzel.it/unlimited-radio/icon.png">
     <meta property="og:url" content="https://curzel.it/unlimited-radio/">
     <meta name="twitter:card" content="summary_large_image">
@@ -37,8 +37,6 @@
 
         html { background: var(--bg); }
 
-        /* IT STAYS DARK IN BOTH SCHEMES, because the app has no light version and a light page in
-           front of a dark app is a promise the download does not keep. */
         body {
             margin: 0 auto;
             max-width: 720px;
@@ -106,23 +104,20 @@
         .lede { font-size: 1.05em; }
         .muted { color: var(--muted); }
 
-        /* ---- the DJ ---------------------------------------------------------------------- */
+        /* ---- the shot ------------------------------------------------------------------ */
 
-        /* THE APP'S OWN MASCOT, AT THE APP'S OWN SIZE, and the only picture on the page. There is
-           no screenshot here on purpose: a still of a music player says nothing a sentence does not
-           say better, and this is the thing you actually look at while it plays. */
-        .dj {
+        .shot {
             display: block;
-            width: 192px;
-            max-width: 60%;
+            width: 100%;
             height: auto;
-            margin: calc(var(--gap) * 3) auto 0;
-            image-rendering: pixelated;
+            margin: calc(var(--gap) * 3) 0 0;
+            border: var(--line) solid var(--border);
         }
 
         /* ---- the badge ------------------------------------------------------------------- */
 
-        .download-links { margin: calc(var(--gap) * 3) 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+        .download-links { margin: calc(var(--gap) * 3) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+        .download-links .soon { color: var(--muted); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; }
         .download-links img { width: 200px; height: auto; }
 
         /* ---- the readouts ---------------------------------------------------------------- */
@@ -191,45 +186,59 @@
 
     <section>
         <p class="lede">
-            Unlimited Radio generates music, on the fly, comepltely offline, on your iPhone or iPad. 
-            No accounts, no ads, no subs. 
-            Save tracks you like as audio files.
+            An 80s car radio whose music is composed on your device as it plays.
+            Pick a station, drive into the night, and it never runs out of songs.
+            No account, no ads, no subscriptions.
         </p>
 
-        <img class="dj" src="dj_dancing.gif" width="192" height="192"
-            alt="Unlimited Radio's pixel-art robot DJ, nodding along behind a pair of turntables">
+        <img class="shot" src="wide-night.webp" width="1200" height="675"
+            alt="Unlimited Radio at night: a coast road through the windscreen and the radio's station list on the dashboard">
 
         <div class="download-links">
             <a href="https://apps.apple.com/app/unlimited-radio/id6761679302" target="_blank" rel="noopener">
                 <img src="/images/appstore_badge.webp" alt="Download Unlimited Radio on the App Store">
             </a>
+            <a href="https://radio.curzel.it/">Listen in your browser &rarr;</a>
+            <span class="soon">Mac: coming soon</span>
         </div>
     </section>
 
     <section>
         <h2>How it works</h2>
-        <p>It's a procedural synthesizer!</p>
+        <p>There are no recordings and no AI model: every song is composed and synthesized from a seed,
+            right on your device, by a procedural music engine of my own.</p>
     </section>
 
     <section>
         <h2>What it plays</h2>
-        Synthwave, psychedelic rock, Berlin school and lofi hip-hop. Also some vocals!
+        <p>23 stations, each a mix of more than 40 genres: lofi, bossa nova, trip-hop, city pop, synthwave,
+            symphony, spaghetti western, tavern songs and more, plus a Christmas and a Halloween station.</p>
+    </section>
+
+    <section>
+        <h2>On the dashboard</h2>
+        <p>Like and favourite what you hear, share a song as a link, or save it as an audio file.
+            Rain, wind and the road on the ambient faders, and an equaliser to finish.
+            The road outside turns from dawn to night.</p>
+        <img class="shot" src="wide-sunset.webp" width="1200" height="675" loading="lazy"
+            alt="Unlimited Radio at sunset, on the same coast road">
     </section>
 
     <section>
         <h2>App details</h2>
         <dl class="spec">
-            <div><dt>Platform</dt><span class="leader"></span><dd>iPhone and iPad</dd></div>
+            <div><dt>Platform</dt><span class="leader"></span><dd>iPhone, iPad and the web</dd></div>
+            <div><dt>Coming soon</dt><span class="leader"></span><dd>Mac</dd></div>
             <div><dt>Price</dt><span class="leader"></span><dd>Free</dd></div>
-            <div><dt>Network</dt><span class="leader"></span><dd>100% offline</dd></div>
-            <div><dt>Ads and tracking</dt><span class="leader"></span><dd>None</dd></div>
-            <div><dt>Track length</dt><span class="leader"></span><dd>About two minutes</dd></div>
+            <div><dt>Account and ads</dt><span class="leader"></span><dd>None</dd></div>
+            <div><dt>Statistics</dt><span class="leader"></span><dd>Anonymous, <a href="/privacy.html">see the policy</a></dd></div>
         </dl>
     </section>
 
     <div class="foot">
         <span class="rule">&copy; Federico Curzel</span>
         <a href="https://apps.apple.com/app/unlimited-radio/id6761679302">App Store</a>
+        <a href="https://radio.curzel.it/">Web</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/terms-and-conditions.html">Terms</a>
         <a href="/support.html">Support</a>
