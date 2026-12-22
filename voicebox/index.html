@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoiceBox · Federico Curzel</title>
-    <meta name="description" content="A text to speech engine in Rust with no neural network. Type something and hear it, in English or Italian, right in your browser.">
+    <meta name="description" content="A text to speech engine in Rust with no neural network. Type something and hear it right in your browser.">
     <link rel="canonical" href="https://curzel.it/voicebox/">
     <link rel="stylesheet" type="text/css" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,8 +69,6 @@
         .takes button.rich::before { color: #000; }
         .takes button.rich:hover { opacity: 0.85; }
 
-        .switches { display: flex; flex-wrap: wrap; gap: 8px; }
-
         .segments {
             display: inline-flex;
             padding: 3px;
@@ -94,7 +92,6 @@
         #status { min-height: 1.3em; }
 
         @media (max-width: 480px) {
-            .segments label { padding: 8px 10px; }
             .takes { display: grid; grid-template-columns: repeat(3, 1fr); }
             .takes button { width: auto; gap: 5px; font-size: 0.75rem; }
         }
@@ -129,17 +126,11 @@
             <li><b>Cheap</b> (200 KB): the same pieces, with a synthetic buzz instead. A bit metallic.</li>
             <li><b>Cheapest</b> (no voice file): all maths. Expect a robot.</li>
         </ul>
-        <div class="switches">
-            <div class="segments" role="radiogroup" aria-label="Voice">
-                <input type="radio" name="voice" id="woman" value="woman" checked><label for="woman">Woman</label>
-                <input type="radio" name="voice" id="man" value="man"><label for="man">Man</label>
-            </div>
-            <div class="segments" role="radiogroup" aria-label="Language">
-                <input type="radio" name="lang" id="en" value="en" checked><label for="en">English</label>
-                <input type="radio" name="lang" id="it" value="it"><label for="it">Italiano</label>
-            </div>
+        <div class="segments" role="radiogroup" aria-label="Voice">
+            <input type="radio" name="voice" id="woman" value="woman" checked><label for="woman">Woman</label>
+            <input type="radio" name="voice" id="man" value="man"><label for="man">Man</label>
         </div>
-        <textarea id="text" rows="3" maxlength="500" aria-label="Text to say"></textarea>
+        <textarea id="text" rows="3" maxlength="500" aria-label="Text to say, in English">The lights are on, the door is open, and dinner is almost ready.</textarea>
         <div class="takes">
             <button type="button" class="rich">rich</button>
             <button type="button" class="cheap">cheap</button>
@@ -172,16 +163,9 @@
     <script type="module">
         // One commit of the repository, so a later change there cannot break this page.
         const REPO = "https://cdn.jsdelivr.net/gh/curzel-it/voicebox@1b111a7258b0e61a3a8ee430b48137d3641f63bd/";
-        const DEFAULT_TEXT = {
-            en: "The lights are on, the door is open, and dinner is almost ready.",
-            it: "Le luci sono accese, la porta è aperta, e la cena è quasi pronta.",
-        };
-        const MAN_F0 = { en: 85, it: 104 };
-
         const text = document.getElementById("text");
         const status = document.getElementById("status");
         const buttons = document.querySelectorAll(".takes button");
-        const chosen = (name) => document.querySelector(`[name=${name}]:checked`).value;
 
         const once = new Map();
         function remember(key, make) {
@@ -198,14 +182,14 @@
         const engine = () => remember("engine", () => import(`${REPO}web/voicebox.js${attempt++ ? `?${attempt}` : ""}`));
         const file = (name) => remember(name, async () => (await engine()).fetchVoice(`${REPO}voices/${name}`));
 
-        const speaker = (size, voice, lang) => remember([size, voice, lang].join(), async () => {
+        const speaker = (size, voice) => remember(`${size} ${voice}`, async () => {
             const { VoiceBox } = await engine();
-            const options = { voice, lang };
-            const wanted = [file(`${lang}.vbd`)];
+            const options = { voice };
+            const wanted = [file("en.vbd")];
             if (size !== "cheapest") {
                 const body = voice === "man" ? "male" : "female";
-                wanted.push(file(`${lang}-${body}${size === "rich" ? "-rich" : ""}.vbu`));
-                if (voice === "man") options.knobs = { f0: MAN_F0[lang] };
+                wanted.push(file(`en-${body}${size === "rich" ? "-rich" : ""}.vbu`));
+                if (voice === "man") options.knobs = { f0: 85 };
             }
             [options.dictionary, options.units] = await Promise.all(wanted);
             return VoiceBox.create(options);
@@ -254,7 +238,7 @@
             const size = button.textContent;
             const run = (speak.run = (speak.run ?? 0) + 1);
             try {
-                const vb = await speaker(size, chosen("voice"), chosen("lang"));
+                const vb = await speaker(size, document.querySelector("[name=voice]:checked").value);
                 if (run !== speak.run || current !== button) return;
                 const samples = vb.speak(line);
                 const gain = evenGain(samples);
@@ -282,17 +266,7 @@
 
         for (const button of buttons) button.addEventListener("click", () => speak(button));
 
-        for (const input of document.querySelectorAll("[name=voice], [name=lang]")) {
-            input.addEventListener("change", () => {
-                stop();
-                const untouched = Object.values(DEFAULT_TEXT).includes(text.value);
-                if (input.name === "lang" && untouched) text.value = DEFAULT_TEXT[input.value];
-                text.lang = chosen("lang");
-            });
-        }
-
-        text.lang = chosen("lang");
-        if (!text.value) text.value = DEFAULT_TEXT[chosen("lang")];
+        for (const input of document.querySelectorAll("[name=voice]")) input.addEventListener("change", stop);
     </script>
 </body>
 
