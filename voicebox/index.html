@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoiceBox · Federico Curzel</title>
-    <meta name="description" content="A small speech synthesizer in Rust, with no AI model inside. Listen to it read a few lines in English and Italian.">
+    <meta name="description" content="A text to speech engine in Rust with no neural network: how it works, and what 800, 200 and 0 KB of voice sound like in English and Italian.">
     <link rel="canonical" href="https://curzel.it/voicebox/">
     <link rel="stylesheet" type="text/css" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +75,8 @@
         .segments input:checked + label { background-color: var(--fg-strong); color: var(--bg); }
         .segments input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+        pre { white-space: pre-wrap; }
+
         #status:empty { display: none; }
 
         #status {
@@ -110,15 +112,36 @@
 
     <section>
         <p>
-            You give it text, it gives you speech, in English or Italian. It's tiny, it needs no network,
-            and there's no AI model in there. It won't fool anyone into thinking it's a real person, but
-            press play and judge for yourself.
+            VoiceBox is a text to speech engine in Rust, with no neural network inside. No weights, no
+            runtime dependencies, no network calls: a 205 KB engine, plus a voice file if you want a
+            better voice. You call a function with a string and get back a buffer of <b>f32</b> samples:
+        </p>
+        <pre>
+let speech = render_speech("Systems nominal.", &amp;Options::voice(Voice::woman()));
+// speech.samples: Vec&lt;f32&gt;, mono, at speech.sample_rate</pre>
+        <p>
+            It's a pipeline of fairly old ideas. Spelling rules and an optional dictionary turn text into
+            phonemes. A planner decides how long each one lasts and where the pitch goes. Then one of two
+            synthesizers makes the noise: either tiny pieces of recorded speech, stretched and re-pitched
+            to fit the plan, or a Klatt formant synthesizer, which is a glottal pulse pushed through a
+            handful of resonators.
+        </p>
+        <p>
+            The whole thing is a pure function: same text, voice and seed, same samples. So the tests
+            can measure the actual audio. It runs about 600 times faster than real time on one core of
+            an M3, and it can stream a line in 45 KB of memory. That should fit an ESP32, but
+            I haven't tried it on one yet.
+        </p>
+        <p>
+            The trade-off is quality: it won't fool anyone into thinking it's a real person. How bad it
+            gets depends on how many bytes you give it:
         </p>
         <ul>
-            <li><b>Rich</b> is the best one: about 800 KB of voice.</li>
-            <li><b>Cheap</b> is the same idea in about 200 KB, with more of a metallic edge.</li>
-            <li><b>Cheapest</b> has no voice file at all, just a mathematical model of a throat and a
-                mouth. Expect a robot.</li>
+            <li><b>Rich</b>, about 800 KB: recorded pieces, plus what's left of the original throat
+                sound after compressing them. The best one.</li>
+            <li><b>Cheap</b>, about 200 KB: the same pieces, driven by synthetic pulses and noise. That's
+                where the metallic edge comes from.</li>
+            <li><b>Cheapest</b>, no voice file: just the formant synthesizer. Expect a robot.</li>
         </ul>
         <div class="segments" role="radiogroup" aria-label="Voice">
             <input type="radio" name="voice" id="woman" value="female" checked><label for="woman">Woman</label>
