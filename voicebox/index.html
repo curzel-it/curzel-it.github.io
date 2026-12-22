@@ -23,6 +23,8 @@
 
         .line p { margin: 0 0 12px 0; font-size: 1.1rem; color: var(--fg-strong); }
 
+        section li { margin-bottom: 6px; line-height: 1.4; }
+
         .takes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
         .takes a {
@@ -54,6 +56,8 @@
         .takes a.rich::before { color: #000; }
         .takes a.rich:hover { opacity: 0.85; }
 
+        h3 { margin-bottom: 0.6rem; }
+
         .segments {
             display: inline-flex;
             margin: 8px 0 0 0;
@@ -75,8 +79,6 @@
         .segments input:checked + label { background-color: var(--fg-strong); color: var(--bg); }
         .segments input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        pre { white-space: pre-wrap; }
-
         #status:empty { display: none; }
 
         #status {
@@ -95,7 +97,6 @@
         }
 
         @media (max-width: 480px) {
-            pre { font-size: 0.7rem; }
             .takes { display: grid; grid-template-columns: repeat(3, 1fr); }
             .takes a { width: auto; gap: 5px; font-size: 0.75rem; }
         }
@@ -113,37 +114,29 @@
 
     <section>
         <p>
-            VoiceBox is a text to speech engine in Rust, with no neural network inside. No weights, no
-            runtime dependencies, no network calls: a 205 KB engine, plus a voice file if you want a
-            better voice. You call a function with a string and get back a buffer of <b>f32</b> samples:
-        </p>
-        <pre>
-let opts = Options::voice(Voice::woman());
-let speech = render_speech("Hello!", &amp;opts);
-// speech.samples: Vec&lt;f32&gt;, mono</pre>
-        <p>
-            It's a pipeline of fairly old ideas. Spelling rules and an optional dictionary turn text into
-            phonemes. A planner decides how long each one lasts and where the pitch goes. Then one of two
-            synthesizers makes the noise: either tiny pieces of recorded speech, stretched and re-pitched
-            to fit the plan, or a Klatt formant synthesizer, which is a glottal pulse pushed through a
-            handful of resonators.
-        </p>
-        <p>
-            The whole thing is a pure function: same text, voice and seed, same samples. So the tests
-            can measure the actual audio. It runs about 600 times faster than real time on one core of
-            an M3, and it can stream a line in 45 KB of memory. That should fit an ESP32, but
-            I haven't tried it on one yet.
-        </p>
-        <p>
-            The trade-off is quality: it won't fool anyone into thinking it's a real person. How bad it
-            gets depends on how many bytes you give it:
+            A text to speech engine in Rust, with no neural network inside.
+            Give it a string, get back audio samples.
         </p>
         <ul>
-            <li><b>Rich</b>, about 800 KB: recorded pieces, plus what's left of the original throat
-                sound after compressing them. The best one.</li>
-            <li><b>Cheap</b>, about 200 KB: the same pieces, driven by synthetic pulses and noise. That's
-                where the metallic edge comes from.</li>
-            <li><b>Cheapest</b>, no voice file: just the formant synthesizer. Expect a robot.</li>
+            <li><b>Small</b>: a 205 KB engine, no dependencies, no network.</li>
+            <li><b>Fast</b>: about 600 times faster than real time on one M3 core.</li>
+            <li><b>Predictable</b>: same input, same samples, so the tests can measure real audio.</li>
+        </ul>
+
+        <h2>How it works</h2>
+        <ol>
+            <li><b>Pronounce</b>: spelling rules and a dictionary turn text into phonemes.</li>
+            <li><b>Plan</b>: every sound gets a length and a pitch.</li>
+            <li><b>Speak</b>: recorded pieces are re-pitched to fit the plan, or a formant synthesizer
+                makes the sound from scratch.</li>
+        </ol>
+
+        <h2>Listen</h2>
+        <p>It won't fool anyone, but more bytes help:</p>
+        <ul>
+            <li><b>Rich</b> (800 KB): recorded pieces, with some of the original throat sound.</li>
+            <li><b>Cheap</b> (200 KB): the same pieces, with a synthetic buzz instead. A bit metallic.</li>
+            <li><b>Cheapest</b> (no voice file): all maths. Expect a robot.</li>
         </ul>
         <div class="segments" role="radiogroup" aria-label="Voice">
             <input type="radio" name="voice" id="woman" value="female" checked><label for="woman">Woman</label>
@@ -153,7 +146,7 @@ let speech = render_speech("Hello!", &amp;opts);
     </section>
 
     <section>
-        <h2>English</h2>
+        <h3>English</h3>
         <div class="line" data-takes="en">
             <p>The lights are on, the door is open, and dinner is almost ready.</p>
         </div>
@@ -166,7 +159,7 @@ let speech = render_speech("Hello!", &amp;opts);
     </section>
 
     <section lang="it">
-        <h2>Italiano</h2>
+        <h3>Italiano</h3>
         <div class="line" data-takes="it">
             <p>Le luci sono accese, la porta è aperta, e la cena è quasi pronta.</p>
         </div>
