@@ -31,7 +31,8 @@
             justify-content: center;
             gap: 8px;
             box-sizing: border-box;
-            padding: 8px 14px;
+            width: 130px;
+            height: 40px;
             border: 1px solid var(--border);
             border-radius: 7px;
             font-family: var(--font-mono);
@@ -44,10 +45,7 @@
         .takes a:hover, .takes a.playing { border-color: var(--accent); }
 
         .takes a.rich {
-            min-width: 150px;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: 600;
+            font-weight: 500;
             color: #000;
             background-color: var(--accent);
             border-color: var(--accent);
@@ -95,8 +93,8 @@
         }
 
         @media (max-width: 480px) {
-            .takes { display: grid; grid-template-columns: 1fr 1fr; }
-            .takes a.rich { grid-column: 1 / -1; }
+            .takes { display: grid; grid-template-columns: repeat(3, 1fr); }
+            .takes a { width: auto; gap: 5px; font-size: 0.75rem; }
         }
     </style>
 </head>
