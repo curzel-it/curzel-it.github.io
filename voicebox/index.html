@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoiceBox · Federico Curzel</title>
-    <meta name="description" content="A text to speech engine in Rust with no neural network: how it works, and what 800, 200 and 0 KB of voice sound like in English and Italian.">
+    <meta name="description" content="A text to speech engine in Rust with no neural network. Type something and hear it, in English or Italian, right in your browser.">
     <link rel="canonical" href="https://curzel.it/voicebox/">
     <link rel="stylesheet" type="text/css" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,21 +13,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,500;0,600;0,800;1,200&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
     <style>
-        .line {
-            margin: 0 0 16px 0;
+        #text {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin: 16px 0 12px 0;
             padding: 14px 16px;
+            font: inherit;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: var(--fg-strong);
             background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border);
             border-radius: 8px;
+            resize: vertical;
         }
 
-        .line p { margin: 0 0 12px 0; font-size: 1.1rem; color: var(--fg-strong); }
+        #text:focus { outline: none; border-color: var(--accent); }
 
         section li { margin-bottom: 6px; line-height: 1.4; }
 
         .takes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-        .takes a {
+        .takes button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -35,32 +43,36 @@
             box-sizing: border-box;
             width: 130px;
             height: 40px;
+            padding: 0;
             border: 1px solid var(--border);
             border-radius: 7px;
             font-family: var(--font-mono);
             font-size: 0.85rem;
             color: var(--fg);
+            background-color: transparent;
+            cursor: pointer;
         }
 
-        .takes a::before { content: "\25B6\FE0E"; color: var(--accent); }
-        .takes a.playing::before { content: "\25A0"; }
-        .takes a:hover, .takes a.playing { border-color: var(--accent); }
+        .takes button::before { content: "\25B6\FE0E"; color: var(--accent); }
+        .takes button.playing::before { content: "\25A0"; }
+        .takes button.loading::before { content: "\2026"; }
+        .takes button:hover, .takes button.playing { border-color: var(--accent); }
+        .takes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        .takes a.rich {
+        .takes button.rich {
             font-weight: 500;
             color: #000;
             background-color: var(--accent);
             border-color: var(--accent);
         }
 
-        .takes a.rich::before { color: #000; }
-        .takes a.rich:hover { opacity: 0.85; }
+        .takes button.rich::before { color: #000; }
+        .takes button.rich:hover { opacity: 0.85; }
 
-        h3 { margin-bottom: 0.6rem; }
+        .switches { display: flex; flex-wrap: wrap; gap: 8px; }
 
         .segments {
             display: inline-flex;
-            margin: 8px 0 0 0;
             padding: 3px;
             border: 1px solid var(--border);
             border-radius: 9px;
@@ -70,7 +82,7 @@
         .segments input { position: absolute; opacity: 0; pointer-events: none; }
 
         .segments label {
-            padding: 8px 28px;
+            padding: 8px 20px;
             border-radius: 6px;
             font-weight: 500;
             cursor: pointer;
@@ -79,26 +91,12 @@
         .segments input:checked + label { background-color: var(--fg-strong); color: var(--bg); }
         .segments input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        #status:empty { display: none; }
-
-        #status {
-            position: fixed;
-            left: 16px;
-            right: 16px;
-            bottom: 16px;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 12px 16px;
-            text-align: center;
-            color: var(--fg-strong);
-            background-color: var(--bg-card);
-            border: 1px solid var(--accent);
-            border-radius: 8px;
-        }
+        #status { min-height: 1.3em; }
 
         @media (max-width: 480px) {
+            .segments label { padding: 8px 10px; }
             .takes { display: grid; grid-template-columns: repeat(3, 1fr); }
-            .takes a { width: auto; gap: 5px; font-size: 0.75rem; }
+            .takes button { width: auto; gap: 5px; font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -123,6 +121,34 @@
             <li><b>Predictable</b>: same input, same samples, so the tests can measure real audio.</li>
         </ul>
 
+        <h2>Try it</h2>
+        <p>This is the real engine, compiled to WebAssembly and running in your browser. It won't fool anyone,
+            but more bytes help:</p>
+        <ul>
+            <li><b>Rich</b> (800 KB): recorded pieces, with some of the original throat sound.</li>
+            <li><b>Cheap</b> (200 KB): the same pieces, with a synthetic buzz instead. A bit metallic.</li>
+            <li><b>Cheapest</b> (no voice file): all maths. Expect a robot.</li>
+        </ul>
+        <div class="switches">
+            <div class="segments" role="radiogroup" aria-label="Voice">
+                <input type="radio" name="voice" id="woman" value="woman" checked><label for="woman">Woman</label>
+                <input type="radio" name="voice" id="man" value="man"><label for="man">Man</label>
+            </div>
+            <div class="segments" role="radiogroup" aria-label="Language">
+                <input type="radio" name="lang" id="en" value="en" checked><label for="en">English</label>
+                <input type="radio" name="lang" id="it" value="it"><label for="it">Italiano</label>
+            </div>
+        </div>
+        <textarea id="text" rows="3" maxlength="500" aria-label="Text to say"></textarea>
+        <div class="takes">
+            <button type="button" class="rich">rich</button>
+            <button type="button" class="cheap">cheap</button>
+            <button type="button" class="cheapest">cheapest</button>
+        </div>
+        <p id="status" role="status"></p>
+    </section>
+
+    <section>
         <h2>How it works</h2>
         <ol>
             <li><b>Pronounce</b>: spelling rules and a dictionary turn text into phonemes.</li>
@@ -131,47 +157,6 @@
                 makes the sound from scratch.</li>
         </ol>
 
-        <h2>Listen</h2>
-        <p>It won't fool anyone, but more bytes help:</p>
-        <ul>
-            <li><b>Rich</b> (800 KB): recorded pieces, with some of the original throat sound.</li>
-            <li><b>Cheap</b> (200 KB): the same pieces, with a synthetic buzz instead. A bit metallic.</li>
-            <li><b>Cheapest</b> (no voice file): all maths. Expect a robot.</li>
-        </ul>
-        <div class="segments" role="radiogroup" aria-label="Voice">
-            <input type="radio" name="voice" id="woman" value="female" checked><label for="woman">Woman</label>
-            <input type="radio" name="voice" id="man" value="male"><label for="man">Man</label>
-        </div>
-        <p id="status" role="status"></p>
-    </section>
-
-    <section>
-        <h3>English</h3>
-        <div class="line" data-takes="en">
-            <p>The lights are on, the door is open, and dinner is almost ready.</p>
-        </div>
-        <div class="line" data-takes="en">
-            <p>Are you sure you want to leave the party so soon?</p>
-        </div>
-        <div class="line" data-takes="en">
-            <p>Text goes in, and speech comes out. There is no model in here, only a small voice and a few rules.</p>
-        </div>
-    </section>
-
-    <section lang="it">
-        <h3>Italiano</h3>
-        <div class="line" data-takes="it">
-            <p>Le luci sono accese, la porta è aperta, e la cena è quasi pronta.</p>
-        </div>
-        <div class="line" data-takes="it">
-            <p>Sei sicuro di voler partire senza salutare nessuno?</p>
-        </div>
-        <div class="line" data-takes="it">
-            <p>Entra una frase, ed esce una voce. Qui dentro non abita nessun modello, solo una piccola voce e poche regole.</p>
-        </div>
-    </section>
-
-    <section>
         <h2>Get it</h2>
         <p>
             The code is on <a href="https://github.com/curzel-it/voicebox">GitHub</a>, for Rust, Swift,
@@ -184,87 +169,130 @@
         </p>
     </section>
 
-    <script>
-        const SAMPLES = "https://raw.githubusercontent.com/curzel-it/voicebox/main/samples/";
+    <script type="module">
+        // One commit of the repository, so a later change there cannot break this page.
+        const REPO = "https://cdn.jsdelivr.net/gh/curzel-it/voicebox@1b111a7258b0e61a3a8ee430b48137d3641f63bd/";
+        const DEFAULT_TEXT = {
+            en: "The lights are on, the door is open, and dinner is almost ready.",
+            it: "Le luci sono accese, la porta è aperta, e la cena è quasi pronta.",
+        };
+        const MAN_F0 = { en: 85, it: 104 };
+
+        const text = document.getElementById("text");
         const status = document.getElementById("status");
-        const audio = new Audio();
-        audio.preload = "none";
+        const buttons = document.querySelectorAll(".takes button");
+        const chosen = (name) => document.querySelector(`[name=${name}]:checked`).value;
+
+        const once = new Map();
+        function remember(key, make) {
+            if (!once.has(key)) {
+                const promise = make();
+                promise.catch(() => once.delete(key));
+                once.set(key, promise);
+            }
+            return once.get(key);
+        }
+
+        // A failed import stays failed for the life of the page, so a retry asks for a new address.
+        let attempt = 0;
+        const engine = () => remember("engine", () => import(`${REPO}web/voicebox.js${attempt++ ? `?${attempt}` : ""}`));
+        const file = (name) => remember(name, async () => (await engine()).fetchVoice(`${REPO}voices/${name}`));
+
+        const speaker = (size, voice, lang) => remember([size, voice, lang].join(), async () => {
+            const { VoiceBox } = await engine();
+            const options = { voice, lang };
+            const wanted = [file(`${lang}.vbd`)];
+            if (size !== "cheapest") {
+                const body = voice === "man" ? "male" : "female";
+                wanted.push(file(`${lang}-${body}${size === "rich" ? "-rich" : ""}.vbu`));
+                if (voice === "man") options.knobs = { f0: MAN_F0[lang] };
+            }
+            [options.dictionary, options.units] = await Promise.all(wanted);
+            return VoiceBox.create(options);
+        });
+
+        let context = null;
+        let source = null;
         let current = null;
 
         function stop() {
-            audio.pause();
-            if (current) {
-                current.classList.remove("playing");
-                current.setAttribute("aria-pressed", "false");
+            if (source) {
+                source.onended = null;
+                source.stop();
+                source = null;
             }
+            current?.classList.remove("playing", "loading");
             current = null;
+            status.textContent = "";
         }
 
-        function toggle(link) {
-            const again = link === current;
+        // The formant voices are some 14 dB louder than the recorded ones: bring all to one level, unclipped.
+        function evenGain(samples) {
+            let energy = 0;
+            let peak = 0;
+            for (const x of samples) {
+                energy += x * x;
+                peak = Math.max(peak, Math.abs(x));
+            }
+            return peak ? Math.min(0.09 / Math.sqrt(energy / samples.length), 0.95 / peak, 4) : 0;
+        }
+
+        async function speak(button) {
+            const again = button === current;
             stop();
-            status.textContent = "";
             if (again) return;
-            current = link;
-            link.classList.add("playing");
-            link.setAttribute("aria-pressed", "true");
-            audio.src = link.href;
-            audio.play().catch((error) => {
-                // Starting another take aborts this one, which is not a failure.
-                if (error.name === "AbortError" || current !== link) return;
+            const line = text.value.trim();
+            if (!line) {
+                status.textContent = "Write something first.";
+                return;
+            }
+            current = button;
+            button.classList.add("loading");
+            // Browsers only allow sound that starts inside the click, before anything is awaited.
+            context ??= new AudioContext();
+            context.resume();
+            const size = button.textContent;
+            const run = (speak.run = (speak.run ?? 0) + 1);
+            try {
+                const vb = await speaker(size, chosen("voice"), chosen("lang"));
+                if (run !== speak.run || current !== button) return;
+                const samples = vb.speak(line);
+                const gain = evenGain(samples);
+                if (!gain) {
+                    stop();
+                    status.textContent = "There's nothing to say in there.";
+                    return;
+                }
+                const buffer = context.createBuffer(1, samples.length, vb.sampleRate);
+                buffer.copyToChannel(samples, 0);
+                source = context.createBufferSource();
+                source.buffer = buffer;
+                const volume = new GainNode(context, { gain });
+                source.connect(volume).connect(context.destination);
+                source.onended = stop;
+                source.start();
+                button.classList.replace("loading", "playing");
+            } catch (error) {
+                console.error(error);
+                if (run !== speak.run || current !== button) return;
                 stop();
-                status.textContent = "Couldn't load that sample from GitHub. Try again in a bit?";
-            });
-        }
-
-        function addTake(parent, size, lang, number, text) {
-            const link = document.createElement("a");
-            link.textContent = size;
-            link.className = size;
-            link.setAttribute("role", "button");
-            link.setAttribute("aria-pressed", "false");
-            link.setAttribute("aria-label", `${size}: ${text}`);
-            link.addEventListener("click", (event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                event.preventDefault();
-                toggle(link);
-            });
-            link.addEventListener("keydown", (event) => {
-                if (event.key !== " ") return;
-                event.preventDefault();
-                toggle(link);
-            });
-            parent.append(link);
-            takes.push({ link, size, lang, number });
-        }
-
-        function pointAt(voice) {
-            stop();
-            status.textContent = "";
-            for (const { link, size, lang, number } of takes) {
-                link.href = `${SAMPLES}${lang}-${voice}${SUFFIX[size]}-${number}.mp3`;
+                status.textContent = "Couldn't load the voice. Try again in a bit?";
             }
         }
 
-        const SUFFIX = { rich: "-rich", cheap: "", cheapest: "-formant" };
-        const takes = [];
+        for (const button of buttons) button.addEventListener("click", () => speak(button));
 
-        for (const lang of ["en", "it"]) {
-            document.querySelectorAll(`[data-takes="${lang}"]`).forEach((line, index) => {
-                const row = document.createElement("div");
-                row.className = "takes";
-                const text = line.querySelector("p").textContent;
-                for (const size of Object.keys(SUFFIX)) addTake(row, size, lang, index + 1, text);
-                line.append(row);
+        for (const input of document.querySelectorAll("[name=voice], [name=lang]")) {
+            input.addEventListener("change", () => {
+                stop();
+                const untouched = Object.values(DEFAULT_TEXT).includes(text.value);
+                if (input.name === "lang" && untouched) text.value = DEFAULT_TEXT[input.value];
+                text.lang = chosen("lang");
             });
         }
 
-        audio.addEventListener("ended", stop);
-        for (const input of document.querySelectorAll("[name=voice]")) {
-            input.addEventListener("change", () => pointAt(input.value));
-        }
-        // A reload can bring back the other segment.
-        pointAt(document.querySelector("[name=voice]:checked").value);
+        text.lang = chosen("lang");
+        if (!text.value) text.value = DEFAULT_TEXT[chosen("lang")];
     </script>
 </body>
 
