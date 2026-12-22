@@ -23,12 +23,14 @@
 
         .line p { margin: 0 0 12px 0; font-size: 1.1rem; color: var(--fg-strong); }
 
-        .takes { display: flex; flex-wrap: wrap; gap: 8px; }
+        .takes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
         .takes a {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            box-sizing: border-box;
             padding: 8px 14px;
             border: 1px solid var(--border);
             border-radius: 7px;
@@ -38,9 +40,42 @@
         }
 
         .takes a::before { content: "\25B6\FE0E"; color: var(--accent); }
-        .takes a:hover, .takes a.playing { border-color: var(--accent); }
-        .takes a.playing { color: var(--fg-strong); }
         .takes a.playing::before { content: "\25A0"; }
+        .takes a:hover, .takes a.playing { border-color: var(--accent); }
+
+        .takes a.rich {
+            min-width: 150px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #000;
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .takes a.rich::before { color: #000; }
+        .takes a.rich:hover { opacity: 0.85; }
+
+        .segments {
+            display: inline-flex;
+            margin: 8px 0 0 0;
+            padding: 3px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background-color: var(--bg-card);
+        }
+
+        .segments input { position: absolute; opacity: 0; pointer-events: none; }
+
+        .segments label {
+            padding: 8px 28px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .segments input:checked + label { background-color: var(--fg-strong); color: var(--bg); }
+        .segments input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 
         #status:empty { display: none; }
 
@@ -59,8 +94,9 @@
             border-radius: 8px;
         }
 
-        @media (max-width: 660px) {
+        @media (max-width: 480px) {
             .takes { display: grid; grid-template-columns: 1fr 1fr; }
+            .takes a.rich { grid-column: 1 / -1; }
         }
     </style>
 </head>
@@ -76,13 +112,20 @@
 
     <section>
         <p>
-            You give it text, it gives you speech. There's no AI model in there: just pronunciation rules,
-            a bit of planning for timing and pitch, and about 200 KB of voice.
+            You give it text, it gives you speech, in English or Italian. It's tiny, it needs no network,
+            and there's no AI model in there. It won't fool anyone into thinking it's a real person, but
+            press play and judge for yourself.
         </p>
-        <p>
-            It doesn't sound like a real person, and you'll notice the metallic edge. But it's tiny, it
-            needs no network, and it speaks English and Italian. Press play and judge for yourself.
-        </p>
+        <ul>
+            <li><b>Rich</b> is the best one: about 800 KB of voice.</li>
+            <li><b>Cheap</b> is the same idea in about 200 KB, with more of a metallic edge.</li>
+            <li><b>Cheapest</b> has no voice file at all, just a mathematical model of a throat and a
+                mouth. Expect a robot.</li>
+        </ul>
+        <div class="segments" role="radiogroup" aria-label="Voice">
+            <input type="radio" name="voice" id="woman" value="female" checked><label for="woman">Woman</label>
+            <input type="radio" name="voice" id="man" value="male"><label for="man">Man</label>
+        </div>
         <p id="status" role="status"></p>
     </section>
 
@@ -113,32 +156,15 @@
     </section>
 
     <section>
-        <p>
-            The <b>rich</b> voices are the same idea with more recorded pieces to pick from: they take
-            about 800 KB instead of 200, and sound a little less metallic.
-        </p>
-
-        <h2>No recordings at all</h2>
-        <p>
-            These three don't use a voice file. The sound comes from a mathematical model of a throat and
-            a mouth, so they're the most robotic of the bunch.
-        </p>
-        <div class="line">
-            <div class="takes" id="formant"></div>
-        </div>
-
-        <h2>Where the voices come from</h2>
-        <p>
-            The recorded voices were cut from speech made by text-to-speech models. So a model did the
-            reading once, but none of it ships with VoiceBox.
-            <a href="https://github.com/curzel-it/voicebox/blob/main/voices/NOTICE.md">Sources and terms are here</a>.
-        </p>
-
         <h2>Get it</h2>
         <p>
             The code is on <a href="https://github.com/curzel-it/voicebox">GitHub</a>, for Rust, Swift,
             Android, Kotlin Multiplatform and JavaScript. If you're curious about the insides, there's
             <a href="https://github.com/curzel-it/voicebox/blob/main/docs/how-it-works.md">a longer explanation</a> too.
+        </p>
+        <p>
+            The rich and cheap voices were cut from speech made by text-to-speech models:
+            <a href="https://github.com/curzel-it/voicebox/blob/main/voices/NOTICE.md">sources and terms</a>.
         </p>
     </section>
 
@@ -175,13 +201,13 @@
             });
         }
 
-        function addTake(parent, label, file, description) {
+        function addTake(parent, size, lang, number, text) {
             const link = document.createElement("a");
-            link.href = SAMPLES + file + ".mp3";
-            link.textContent = label;
+            link.textContent = size;
+            link.className = size;
             link.setAttribute("role", "button");
             link.setAttribute("aria-pressed", "false");
-            link.setAttribute("aria-label", description);
+            link.setAttribute("aria-label", `${size}: ${text}`);
             link.addEventListener("click", (event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                 event.preventDefault();
@@ -193,30 +219,36 @@
                 toggle(link);
             });
             parent.append(link);
+            takes.push({ link, size, lang, number });
         }
 
-        audio.addEventListener("ended", stop);
+        function pointAt(voice) {
+            stop();
+            status.textContent = "";
+            for (const { link, size, lang, number } of takes) {
+                link.href = `${SAMPLES}${lang}-${voice}${SUFFIX[size]}-${number}.mp3`;
+            }
+        }
 
-        const VOICES = {
-            en: [["woman", "female"], ["woman, rich", "female-rich"], ["man", "male"], ["man, rich", "male-rich"]],
-            it: [["donna", "female"], ["donna, rich", "female-rich"], ["uomo", "male"], ["uomo, rich", "male-rich"]],
-        };
+        const SUFFIX = { rich: "-rich", cheap: "", cheapest: "-formant" };
+        const takes = [];
 
         for (const lang of ["en", "it"]) {
             document.querySelectorAll(`[data-takes="${lang}"]`).forEach((line, index) => {
-                const takes = document.createElement("div");
-                takes.className = "takes";
+                const row = document.createElement("div");
+                row.className = "takes";
                 const text = line.querySelector("p").textContent;
-                for (const [label, voice] of VOICES[lang]) {
-                    addTake(takes, label, `${lang}-${voice}-${index + 1}`, `${label}: ${text}`);
-                }
-                line.append(takes);
+                for (const size of Object.keys(SUFFIX)) addTake(row, size, lang, index + 1, text);
+                line.append(row);
             });
         }
 
-        for (const voice of ["man", "woman", "ai"]) {
-            addTake(document.getElementById("formant"), voice, `formant-${voice}`, `${voice}, no recordings`);
+        audio.addEventListener("ended", stop);
+        for (const input of document.querySelectorAll("[name=voice]")) {
+            input.addEventListener("change", () => pointAt(input.value));
         }
+        // A reload can bring back the other segment.
+        pointAt(document.querySelector("[name=voice]:checked").value);
     </script>
 </body>
 
