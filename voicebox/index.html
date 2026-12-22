@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceBox · Federico Curzel</title>
+    <meta name="description" content="A small speech synthesizer in Rust, with no AI model inside. Listen to it read a few lines in English and Italian.">
+    <link rel="canonical" href="https://curzel.it/voicebox/">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,500;0,600;0,800;1,200&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        .line {
+            margin: 0 0 16px 0;
+            padding: 14px 16px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+        }
+
+        .line p { margin: 0 0 12px 0; font-size: 1.1rem; color: var(--fg-strong); }
+
+        .takes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .takes a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--fg);
+        }
+
+        .takes a::before { content: "\25B6\FE0E"; color: var(--accent); }
+        .takes a:hover, .takes a.playing { border-color: var(--accent); }
+        .takes a.playing { color: var(--fg-strong); }
+        .takes a.playing::before { content: "\25A0"; }
+
+        #status:empty { display: none; }
+
+        #status {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            text-align: center;
+            color: var(--fg-strong);
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+        }
+
+        @media (max-width: 660px) {
+            .takes { display: grid; grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="blog-nav">
+        <a href="/">← Back to homepage</a>
+    </nav>
+    <header>
+        <h1>VoiceBox</h1>
+        <em>I taught a small Rust program to talk</em>
+    </header>
+
+    <section>
+        <p>
+            You give it text, it gives you speech. There's no AI model in there: just pronunciation rules,
+            a bit of planning for timing and pitch, and about 200 KB of voice.
+        </p>
+        <p>
+            It doesn't sound like a real person, and you'll notice the metallic edge. But it's tiny, it
+            needs no network, and it speaks English and Italian. Press play and judge for yourself.
+        </p>
+        <p id="status" role="status"></p>
+    </section>
+
+    <section>
+        <h2>English</h2>
+        <div class="line" data-takes="en">
+            <p>The lights are on, the door is open, and dinner is almost ready.</p>
+        </div>
+        <div class="line" data-takes="en">
+            <p>Are you sure you want to leave the party so soon?</p>
+        </div>
+        <div class="line" data-takes="en">
+            <p>Text goes in, and speech comes out. There is no model in here, only a small voice and a few rules.</p>
+        </div>
+    </section>
+
+    <section lang="it">
+        <h2>Italiano</h2>
+        <div class="line" data-takes="it">
+            <p>Le luci sono accese, la porta è aperta, e la cena è quasi pronta.</p>
+        </div>
+        <div class="line" data-takes="it">
+            <p>Sei sicuro di voler partire senza salutare nessuno?</p>
+        </div>
+        <div class="line" data-takes="it">
+            <p>Entra una frase, ed esce una voce. Qui dentro non abita nessun modello, solo una piccola voce e poche regole.</p>
+        </div>
+    </section>
+
+    <section>
+        <p>
+            The <b>rich</b> voices are the same idea with more recorded pieces to pick from: they take
+            about 800 KB instead of 200, and sound a little less metallic.
+        </p>
+
+        <h2>No recordings at all</h2>
+        <p>
+            These three don't use a voice file. The sound comes from a mathematical model of a throat and
+            a mouth, so they're the most robotic of the bunch.
+        </p>
+        <div class="line">
+            <div class="takes" id="formant"></div>
+        </div>
+
+        <h2>Where the voices come from</h2>
+        <p>
+            The recorded voices were cut from speech made by text-to-speech models. So a model did the
+            reading once, but none of it ships with VoiceBox.
+            <a href="https://github.com/curzel-it/voicebox/blob/main/voices/NOTICE.md">Sources and terms are here</a>.
+        </p>
+
+        <h2>Get it</h2>
+        <p>
+            The code is on <a href="https://github.com/curzel-it/voicebox">GitHub</a>, for Rust, Swift,
+            Android, Kotlin Multiplatform and JavaScript. If you're curious about the insides, there's
+            <a href="https://github.com/curzel-it/voicebox/blob/main/docs/how-it-works.md">a longer explanation</a> too.
+        </p>
+    </section>
+
+    <script>
+        const SAMPLES = "https://raw.githubusercontent.com/curzel-it/voicebox/main/samples/";
+        const status = document.getElementById("status");
+        const audio = new Audio();
+        audio.preload = "none";
+        let current = null;
+
+        function stop() {
+            audio.pause();
+            if (current) {
+                current.classList.remove("playing");
+                current.setAttribute("aria-pressed", "false");
+            }
+            current = null;
+        }
+
+        function toggle(link) {
+            const again = link === current;
+            stop();
+            status.textContent = "";
+            if (again) return;
+            current = link;
+            link.classList.add("playing");
+            link.setAttribute("aria-pressed", "true");
+            audio.src = link.href;
+            audio.play().catch((error) => {
+                // Starting another take aborts this one, which is not a failure.
+                if (error.name === "AbortError" || current !== link) return;
+                stop();
+                status.textContent = "Couldn't load that sample from GitHub. Try again in a bit?";
+            });
+        }
+
+        function addTake(parent, label, file, description) {
+            const link = document.createElement("a");
+            link.href = SAMPLES + file + ".mp3";
+            link.textContent = label;
+            link.setAttribute("role", "button");
+            link.setAttribute("aria-pressed", "false");
+            link.setAttribute("aria-label", description);
+            link.addEventListener("click", (event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                toggle(link);
+            });
+            link.addEventListener("keydown", (event) => {
+                if (event.key !== " ") return;
+                event.preventDefault();
+                toggle(link);
+            });
+            parent.append(link);
+        }
+
+        audio.addEventListener("ended", stop);
+
+        const VOICES = {
+            en: [["woman", "female"], ["woman, rich", "female-rich"], ["man", "male"], ["man, rich", "male-rich"]],
+            it: [["donna", "female"], ["donna, rich", "female-rich"], ["uomo", "male"], ["uomo, rich", "male-rich"]],
+        };
+
+        for (const lang of ["en", "it"]) {
+            document.querySelectorAll(`[data-takes="${lang}"]`).forEach((line, index) => {
+                const takes = document.createElement("div");
+                takes.className = "takes";
+                const text = line.querySelector("p").textContent;
+                for (const [label, voice] of VOICES[lang]) {
+                    addTake(takes, label, `${lang}-${voice}-${index + 1}`, `${label}: ${text}`);
+                }
+                line.append(takes);
+            });
+        }
+
+        for (const voice of ["man", "woman", "ai"]) {
+            addTake(document.getElementById("formant"), voice, `formant-${voice}`, `${voice}, no recordings`);
+        }
+    </script>
+</body>
+
+</html>
