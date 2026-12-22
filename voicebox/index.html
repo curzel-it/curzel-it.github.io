@@ -95,6 +95,7 @@
         }
 
         @media (max-width: 480px) {
+            pre { font-size: 0.7rem; }
             .takes { display: grid; grid-template-columns: repeat(3, 1fr); }
             .takes a { width: auto; gap: 5px; font-size: 0.75rem; }
         }
@@ -117,8 +118,9 @@
             better voice. You call a function with a string and get back a buffer of <b>f32</b> samples:
         </p>
         <pre>
-let speech = render_speech("Systems nominal.", &amp;Options::voice(Voice::woman()));
-// speech.samples: Vec&lt;f32&gt;, mono, at speech.sample_rate</pre>
+let opts = Options::voice(Voice::woman());
+let speech = render_speech("Hello!", &amp;opts);
+// speech.samples: Vec&lt;f32&gt;, mono</pre>
         <p>
             It's a pipeline of fairly old ideas. Spelling rules and an optional dictionary turn text into
             phonemes. A planner decides how long each one lasts and where the pitch goes. Then one of two
