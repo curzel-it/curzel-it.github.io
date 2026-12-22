@@ -69,8 +69,12 @@
         .takes button.rich::before { color: #000; }
         .takes button.rich:hover { opacity: 0.85; }
 
+        .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+
         .segments {
             display: inline-flex;
+            box-sizing: border-box;
+            height: 40px;
             padding: 3px;
             border: 1px solid var(--border);
             border-radius: 9px;
@@ -80,7 +84,9 @@
         .segments input { position: absolute; opacity: 0; pointer-events: none; }
 
         .segments label {
-            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
             border-radius: 6px;
             font-weight: 500;
             cursor: pointer;
@@ -92,7 +98,7 @@
         #status { min-height: 1.3em; }
 
         @media (max-width: 480px) {
-            .takes { display: grid; grid-template-columns: repeat(3, 1fr); }
+            .takes { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
             .takes button { width: auto; gap: 5px; font-size: 0.75rem; }
         }
     </style>
@@ -126,15 +132,17 @@
             <li><b>Cheap</b> (200 KB): the same pieces, with a synthetic buzz instead. A bit metallic.</li>
             <li><b>Cheapest</b> (no voice file): all maths. Expect a robot.</li>
         </ul>
-        <div class="segments" role="radiogroup" aria-label="Voice">
-            <input type="radio" name="voice" id="woman" value="woman" checked><label for="woman">Woman</label>
-            <input type="radio" name="voice" id="man" value="man"><label for="man">Man</label>
-        </div>
         <textarea id="text" rows="3" maxlength="500" aria-label="Text to say, in English">The lights are on, the door is open, and dinner is almost ready.</textarea>
-        <div class="takes">
-            <button type="button" class="rich">rich</button>
-            <button type="button" class="cheap">cheap</button>
-            <button type="button" class="cheapest">cheapest</button>
+        <div class="controls">
+            <div class="segments" role="radiogroup" aria-label="Voice">
+                <input type="radio" name="voice" id="woman" value="woman" checked><label for="woman">Woman</label>
+                <input type="radio" name="voice" id="man" value="man"><label for="man">Man</label>
+            </div>
+            <div class="takes">
+                <button type="button" class="rich">rich</button>
+                <button type="button" class="cheap">cheap</button>
+                <button type="button" class="cheapest">cheapest</button>
+            </div>
         </div>
         <p id="status" role="status"></p>
     </section>
