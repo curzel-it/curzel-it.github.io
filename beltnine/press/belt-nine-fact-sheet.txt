@@ -20,20 +20,24 @@ IN ONE SENTENCE
 Belt Nine is an endless arcade space shooter with neon vector graphics, coming to Steam in Q1 2027.
 
 IN A PARAGRAPH
-Belt Nine is an arcade space shooter inspired by Zanac, with neon vector graphics. You used to work for the corps, now you're on the run in a stolen ship and they're after you. There's a boss at the end of every level, and the levels never end, so the goal is to get as far as you can with three lives.
+Belt Nine is an endless arcade space shooter inspired by Zanac, with neon vector graphics and three lives. The faster you fly, the more points you get. There's a boss at the end of every level. Watch out for the little krakens that jump on your ship and eat your power-ups.
 
 A BIT LONGER
-Belt Nine is an arcade space shooter inspired by Zanac, with neon vector graphics. You used to work for the corps, now you're on the run in a stolen ship and they're after you.
+Belt Nine is an endless arcade space shooter with neon vector graphics. You used to work for the corps. Now you're on the run in a stolen ship and they're after you. There's no tutorial and no cutscenes. You just start flying.
 
-The ship flies forward by itself. You move it left and right, speed up, slow down and shoot. Flying faster gives you more points, but it also gives you less time to avoid the rocks.
+The ship flies forward by itself, with the camera behind it. You move left and right, speed up, slow down and shoot. Going faster multiplies your score, and there's a turbo if you want to go even faster. There are also a lot of rocks.
 
-Power-ups stack, so picking up the same one again makes it stronger. They also show up on the ship, which gets pretty crowded after a while.
+There are 14 power-ups, including twin guns, homing shots, chain lightning and a shield. Each has three levels, so picking up the same one again makes it stronger. You can see them all on the ship, so after a good run it looks a bit ridiculous.
 
-Besides the corps' fighters there are asteroids, space whales, krakens and a few other creatures. Every level ends with a boss. You have three lives: if you die you restart the level with half your points, and when you run out of lives the run is over.
+Besides the fighters chasing you, there are whales, leviathans big enough to swallow them and krakens. The baby krakens jump on your ship and eat your power-ups until you swerve hard enough to shake them off. There are also angels. Don't look at them.
+
+Every level ends with a boss. Your ship stops moving forward until one of you is dead. There are warships and even a battle station the size of a moon. Some bosses have tentacles.
+
+You have three lives. When you die, you lose a life and half your points, and you restart the level. The levels keep getting harder.
 
 FEATURES
 - Endless levels, with a boss at the end of each one
-- More than a dozen power-ups, and they all show on the ship
+- 14 power-ups, and they all show on the ship
 - The faster you fly, the more points you get
 - Three lives per run
 - Leaderboards, achievements and cloud saves on Steam
