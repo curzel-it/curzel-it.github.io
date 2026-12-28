@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Belt Nine</title>
     <meta name="description"
-        content="A forward-scrolling arcade shooter in vector neon. Steal a ship, blast down an endless asteroid belt through fighter squadrons, space whales, krakens and moon-sized bosses, and see how far you get. Free to play in your browser.">
+        content="A neon vector shooter on rails. On the run in a stolen ship, slide down the Belt and blast through corpo hunters, fighter squadrons, krakens and things that should not live in space. Stack power-ups, ride the turbo for score, and see how far you get. Free to play in your browser.">
     <link rel="canonical" href="https://curzel.it/beltnine/">
     <link rel="icon" href="/favicon.ico">
     <meta name="theme-color" content="#06080c">
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Belt Nine">
     <meta property="og:title" content="Belt Nine">
     <meta property="og:description"
-        content="Steal a ship. Cross the Belt. See how far you get. An endless vector-neon shooter, free in your browser.">
+        content="Cross the Belt. See how far you get. The run never ends. You do. A neon vector shooter on rails, free in your browser.">
     <meta property="og:image" content="https://curzel.it/beltnine/card.jpg">
     <meta property="og:image:alt" content="A green wireframe ship facing a blue space station boss and a violet fighter among asteroids">
     <meta property="og:url" content="https://curzel.it/beltnine/">
@@ -28,7 +28,7 @@
       "name": "Belt Nine",
       "url": "https://curzel.it/beltnine/",
       "image": "https://curzel.it/beltnine/card.jpg",
-      "description": "A forward-scrolling arcade shooter in vector neon. Steal a ship, blast down an endless asteroid belt through fighter squadrons, space whales, krakens and moon-sized bosses, and see how far you get. Free to play in your browser.",
+      "description": "A neon vector shooter on rails. On the run in a stolen ship, slide down the Belt and blast through corpo hunters, fighter squadrons, krakens and things that should not live in space. Stack power-ups, ride the turbo for score, and see how far you get. Free to play in your browser.",
       "genre": ["Action", "Arcade", "Shoot 'em up", "Indie"],
       "gamePlatform": ["Web browser", "Windows", "macOS", "Linux", "SteamOS", "iOS", "Android"],
       "playMode": "SinglePlayer",
@@ -165,7 +165,11 @@
         a:hover { text-decoration: underline; }
 
         .lede, .say { margin: 0; }
-        .say + .say { margin-top: var(--gap); }
+        .lede + .say, .say + .say { margin-top: var(--gap); }
+
+        .points { margin: 0; padding: 0; list-style: none; }
+        .points li + li { margin-top: var(--gap); }
+        .points strong { color: var(--accent); font-weight: 400; }
 
         h2 {
             display: flex;
@@ -437,7 +441,7 @@
         <div class="masthead">
             <div class="heading">
                 <h1>BELT NINE</h1>
-                <span class="what">An endless space shooter</span>
+                <span class="what">A neon vector shooter on rails</span>
             </div>
             <div class="crumb"><a href="/">curzel.it</a></div>
             <div class="strip">Free in browser · Steam Q1 2027</div>
@@ -446,10 +450,18 @@
         <div class="body">
             <section>
                 <p class="lede">
-                    Steal a ship. Cross the Belt. See how far you get.
-                    Belt Nine is a forward-scrolling arcade shooter drawn in vector neon: your ship
-                    flies on down an endless asteroid belt, and you slide it across the lane to
-                    shoot whatever comes the other way.
+                    Cross the Belt. See how far you get.
+                </p>
+                <p class="say">
+                    You used to work for the corps. Now you're running from them, in a ship that
+                    isn't yours, down a wormhole chain everyone calls the Belt. Belt Nine is a
+                    forward-scrolling arcade shooter in the spirit of Zanac, drawn entirely in lines
+                    of neon light on black.
+                </p>
+                <p class="say">
+                    The ship flies on rails. You slide it across the lane, push it forward or ease
+                    it back, and shoot whatever comes down at you. There are no menus to get
+                    through, no tutorial and no cutscenes. You press a button and the run starts.
                 </p>
 
                 <div class="download-links">
@@ -465,7 +477,7 @@
                     <a href="https://store.steampowered.com/app/4686590/Belt_Nine/" target="_blank" rel="noopener">
                         <img src="/images/steam_badge.webp" alt="Belt Nine on Steam" width="564" height="168">
                     </a>
-                    <a href="https://www.youtube.com/watch?v=m_XYyKTPgGw" class="text-btn" target="_blank" rel="noopener">
+                    <a href="https://www.youtube.com/watch?v=5nHa-bEZmOY" class="text-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <polygon points="5 3 19 12 5 21 5 3" />
                         </svg>
@@ -475,7 +487,8 @@
 
                 <p class="soon">
                     <span class="tag">Steam</span>
-                    <span class="said">Planned for Q1 2027 on Windows, macOS and Linux.
+                    <span class="said">Planned for Q1 2027 on Windows, macOS and Linux, with
+                        achievements, leaderboards, cloud saves and full controller support.
                         The browser version is free to play now.</span>
                 </p>
                 <p class="soon">
@@ -487,14 +500,13 @@
             <section>
                 <div class="viewport">
                     <div class="carousel">
-                        <img src="squadrons.webp" width="1600" height="900" alt="Belt Nine: a squadron of violet fighters sweeping down the lane at the green ship" fetchpriority="high">
+                        <img src="mimic.webp" width="1600" height="900" alt="Belt Nine: a mimic, a rock that turns out to be a great stone face" fetchpriority="high">
                         <img src="deathstar.webp" width="1600" height="900" alt="Belt Nine: a blue space station boss among the rocks">
-                        <img src="mimic.webp" width="1600" height="900" alt="Belt Nine: a mimic, a rock that turns out to be a great stone face">
-                        <img src="elder.webp" width="1600" height="900" alt="Belt Nine: an elder kraken's red tentacles reaching between whales">
-                        <img src="pod.webp" width="1600" height="900" alt="Belt Nine: a pod of whales crossing the belt over a planet">
-                        <img src="kraken.webp" width="1600" height="900" alt="Belt Nine: a kraken coiled in the dark">
-                        <img src="angel.webp" width="1600" height="900" alt="Belt Nine: the angel, a ring-shaped boss">
+                        <img src="squadrons.webp" width="1600" height="900" alt="Belt Nine: a squadron of violet fighters sweeping down the lane at the green ship">
                         <img src="destroyer.webp" width="1600" height="900" alt="Belt Nine: a destroyer looming across the lane">
+                        <img src="elder.webp" width="1600" height="900" alt="Belt Nine: an elder kraken's red tentacles reaching between whales">
+                        <img src="angel.webp" width="1600" height="900" alt="Belt Nine: the angel, a ring-shaped boss">
+                        <img src="pod.webp" width="1600" height="900" alt="Belt Nine: a pod of whales crossing the belt over a planet">
                     </div>
                     <div class="carousel-controls">
                         <button id="prev" aria-label="Previous screenshot">&#10094;</button>
@@ -508,31 +520,51 @@
             </section>
 
             <section>
-                <h2>On rails, two hands</h2>
+                <h2>One run, no end</h2>
+                <ul class="points">
+                    <li><strong>Endless.</strong> Each stage leads straight into the next, with no
+                        loading screens and no last stage.</li>
+                    <li><strong>Three lives.</strong> Lose one and you fly the level again with half
+                        your score and no power-ups. Lose the last and you start again from the very
+                        beginning.</li>
+                    <li><strong>It keeps getting harder.</strong> The deeper you go, the more
+                        fighters, bigger squadrons and stranger wildlife come at you, and the heat
+                        never stops rising.</li>
+                    <li><strong>Speed pays.</strong> Your score is multiplied by how fast you're
+                        flying. Hold the turbo, thread the gaps and watch the multiplier climb.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Power-ups that stack</h2>
                 <p class="say">
-                    The ship never turns. It flies down the track, and you slide it from side to
-                    side and push it ahead or hold it back. Hold the turbo and the belt rushes past,
-                    and the faster you go, the more every point is worth.
-                </p>
-                <p class="say">
-                    Crack rocks for points and gems, pick up rapid fire, spread shots, double points
-                    and more, and keep an eye on the gun's heat: overheat it and you are left
-                    sliding out of the way.
+                    Twin guns, spread shot, ricochet, homing, piercer, chain lightning, shield,
+                    sidestep, magnet, rapid fire, double points, greed, and a bunch more. Pick up
+                    the same one again and it stacks. Every level you add shows on your hull, so a
+                    lucky ship ends up covered in cannon pods, orbiting sparks, halos and ghost
+                    copies of itself.
                 </p>
             </section>
 
             <section>
-                <h2>Squadrons, monsters and bosses</h2>
+                <h2>Things that should not live in space</h2>
                 <p class="say">
-                    Fighter squadrons sweep down the lane in formation. Some rocks bite back. Pods of
-                    whales drift across the track, and krakens wait in the dark. Each level ends in
-                    a boss that stops the scroll until it is down: space stations, destroyers,
-                    angels and things that should not live in space.
+                    The Belt has its own ecology. Whale pods swim through the lane. Leviathans big
+                    enough to swallow them come in at an angle, mouths open. Hullhuggers (baby
+                    krakens) leap onto your ship and eat your power-ups until you swerve hard enough
+                    to shake them off. Krakens, elder krakens, mimics and angels that don't like eye
+                    contact are out there too.
                 </p>
+            </section>
+
+            <section>
+                <h2>Something big at the end of every level</h2>
                 <p class="say">
-                    You have three lives. Lose one and you fly the level again; lose the last and
-                    the run starts over. The run itself never ends: the goal is to beat your best score.
+                    At the end of every level the scroll brakes to a halt and something comes for
+                    you: a cruiser and its escort, a destroyer, a kraken, an elder kraken, a mimic
+                    that chews, a moon-sized battle station, or seraphims.
                 </p>
+                <p class="say">Nobody goes anywhere until one of you is gone.</p>
             </section>
 
             <section>
@@ -611,8 +643,16 @@
                         <div class="answer">
                             <p>
                                 No. You can play with a keyboard, a mouse, a controller or touch
-                                controls.
+                                controls. Controllers are fully supported, DualShock and DualSense
+                                included.
                             </p>
+                        </div>
+                    </details>
+
+                    <details class="qa" id="languages">
+                        <summary>Which languages does it speak?<a class="hash" href="#languages" aria-label="Link to this question">#</a></summary>
+                        <div class="answer">
+                            <p>English and Italian, with full audio in both.</p>
                         </div>
                     </details>
                 </div>
