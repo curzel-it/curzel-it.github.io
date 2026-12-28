@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belt Nine press kit</title>
+    <meta name="description" content="Facts, descriptions, screenshots, art and gameplay footage for Belt Nine, a neon arcade shooter coming to Steam in Q1 2027.">
+    <link rel="canonical" href="https://curzel.it/beltnine/press/">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="theme-color" content="#06080c">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Belt Nine">
+    <meta property="og:title" content="Belt Nine press kit">
+    <meta property="og:description" content="Facts, descriptions, screenshots, art and gameplay footage.">
+    <meta property="og:image" content="https://curzel.it/beltnine/card.jpg">
+    <meta property="og:url" content="https://curzel.it/beltnine/press/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <style>
+        :root {
+            --bg: #06080c;
+            --ink: #e2ecf7;
+            --star: #7f97c3;
+
+            --accent: #ffb703;
+
+            --dim: color-mix(in srgb, var(--ink) 55%, var(--bg));
+            --hair: color-mix(in srgb, var(--ink) 22%, transparent);
+
+            --scan: color-mix(in srgb, var(--ink) 7%, transparent);
+            --spark: color-mix(in srgb, var(--star) 45%, transparent);
+
+            --line: 2px;
+            --gap: 8px;
+            --font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { background: var(--bg); }
+
+        body {
+            margin: 0;
+            padding: clamp(12px, 4vw, 40px) clamp(10px, 3vw, 24px);
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--ink);
+            background: transparent;
+            letter-spacing: 0.02em;
+        }
+
+        .belt {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(1px 1px at 17% 23%, var(--spark), transparent),
+                radial-gradient(1px 1px at 62% 11%, var(--spark), transparent),
+                radial-gradient(1px 1px at 84% 47%, var(--spark), transparent),
+                radial-gradient(1px 1px at 33% 71%, var(--spark), transparent),
+                radial-gradient(1px 1px at 8% 88%, var(--spark), transparent),
+                radial-gradient(2px 2px at 71% 79%, var(--spark), transparent),
+                radial-gradient(1px 1px at 45% 38%, var(--spark), transparent),
+                radial-gradient(1px 1px at 93% 16%, var(--spark), transparent),
+                radial-gradient(1px 1px at 26% 52%, var(--spark), transparent),
+                radial-gradient(2px 2px at 55% 91%, var(--spark), transparent);
+            background-size: 703px 521px, 1103px 829px, 1499px 1129px;
+        }
+
+        .belt::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(
+                to bottom, var(--scan) 0 1px, transparent 1px 3px);
+        }
+
+        .plate {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .masthead {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: var(--gap) calc(var(--gap) * 2);
+            padding: calc(var(--gap) * 2) calc(var(--gap) * 3);
+            border-bottom: var(--line) solid var(--hair);
+        }
+
+        .heading { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+        h1 {
+            margin: 0;
+            font-weight: 400;
+            font-size: clamp(1.6rem, 7vw, 2.6rem);
+            line-height: 1.1;
+            letter-spacing: 0.42em;
+            white-space: nowrap;
+        }
+
+        .heading .what {
+            color: var(--dim);
+            font-size: 0.85em;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .crumb {
+            font-size: 0.85em;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .crumb a { color: var(--dim); }
+        .crumb a::before { content: "← "; }
+
+        .strip {
+            margin-left: auto;
+            color: var(--dim);
+            font-size: 0.85em;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .body { padding: calc(var(--gap) * 2) calc(var(--gap) * 3) calc(var(--gap) * 3); }
+
+        section { margin: calc(var(--gap) * 4) 0; }
+        section:first-child { margin-top: calc(var(--gap) * 2); }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .lede, .say { margin: 0; }
+        .lede + .say, .say + .say { margin-top: var(--gap); }
+
+        .points { margin: 0; padding: 0; list-style: none; }
+        .points li + li { margin-top: var(--gap); }
+        .points strong { color: var(--accent); font-weight: 400; }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: var(--gap);
+            margin: 0 0 calc(var(--gap) * 1.5);
+            font-weight: 400;
+            font-size: 0.875rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--dim);
+            white-space: normal;
+        }
+
+        h2::before {
+            content: "";
+            align-self: stretch;
+            flex-shrink: 0;
+            width: calc(var(--line) * 2);
+            margin-right: calc(var(--gap) * -0.3);
+            background: var(--dim);
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            border-bottom: var(--line) solid var(--hair);
+        }
+
+        .foot { border-top: var(--line) solid var(--hair); }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 16px;
+            margin: 0;
+            padding: var(--gap) calc(var(--gap) * 3) calc(var(--gap) * 2);
+            border-top: var(--line) solid var(--hair);
+            list-style: none;
+            font-size: 0.85em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .links a { color: var(--dim); }
+        .links a:hover { color: var(--ink); }
+        .links .rule { margin-right: auto; }
+
+
+        h3 { margin: calc(var(--gap) * 2.5) 0 var(--gap); font-weight: 400; font-size: 1rem; color: var(--accent); }
+        h2 + h3 { margin-top: 0; }
+
+        .points li { padding-left: 2ch; text-indent: -2ch; }
+        .points li::before { content: "- "; color: var(--accent); }
+
+        .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; margin: 0; }
+        .facts dt { color: var(--dim); }
+        .facts dd { margin: 0; overflow-wrap: anywhere; }
+
+        .get {
+            display: inline-block; margin-top: calc(var(--gap) * 2);
+            padding: 10px 18px; background: var(--accent); color: var(--bg);
+        }
+        .get:hover { background: color-mix(in srgb, var(--accent) 70%, var(--ink)); text-decoration: none; }
+
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--gap) * 2); }
+        .grid.art { grid-template-columns: repeat(3, 1fr); }
+        .grid a { display: block; color: var(--dim); font-size: 0.85em; }
+        .grid img { display: block; width: 100%; height: auto; border: var(--line) solid var(--hair); }
+        .grid.art img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--bg); }
+        .grid a:hover img, .grid a:focus-visible img { border-color: var(--accent); }
+        .grid span { display: block; padding-top: 4px; }
+
+        video { display: block; width: 100%; aspect-ratio: 16 / 9; border: var(--line) solid var(--hair); background: var(--bg); }
+        video + .say { margin-top: var(--gap); }
+
+        @media (max-width: 700px) {
+            .links .rule { margin-right: 0; width: 100%; }
+            .strip { margin-left: 0; white-space: normal; }
+            .masthead, .body { padding-left: 12px; padding-right: 12px; }
+            h1 { letter-spacing: 0.25em; }
+            .facts { grid-template-columns: 1fr; gap: 0; }
+            .facts dd { margin-bottom: var(--gap); }
+            .grid.art { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="belt" aria-hidden="true"></div>
+
+    <main class="plate">
+        <div class="masthead">
+            <div class="heading">
+                <h1>BELT NINE</h1>
+                <span class="what">Press kit</span>
+            </div>
+            <div class="crumb"><a href="/beltnine/">Belt Nine</a></div>
+            <div class="strip">Steam Q1 2027</div>
+        </div>
+
+        <div class="body">
+            <section>
+                <p class="lede">Belt Nine is a neon arcade shooter about running from your old employer in a stolen spaceship, and seeing how far you get.</p>
+                <p class="say">Here's everything you need to write about it or make a video. If something's missing, <a href="mailto:saffo.montesi@gmail.com?subject=Belt%20Nine">just ask</a>.</p>
+                <a class="get" href="belt-nine-press-kit.zip" download>Download images and text (zip, 6 MB)</a>
+            </section>
+
+            <section>
+                <h2>Facts</h2>
+                <dl class="facts">
+                    <dt>Game</dt><dd>Belt Nine</dd>
+                    <dt>Developer and publisher</dt><dd>Hidden Mugs</dd>
+                    <dt>Genre</dt><dd>Arcade space shooter, single-player</dd>
+                    <dt>Release</dt><dd>Q1 2027 on Steam</dd>
+                    <dt>Platforms</dt><dd>Windows, macOS and Linux. Coming soon to iOS and Android</dd>
+                    <dt>Price</dt><dd>To be announced</dd>
+                    <dt>Languages</dt><dd>English and Italian</dd>
+                    <dt>Controls</dt><dd>Keyboard, mouse, controller or touch</dd>
+                    <dt>Steam features</dt><dd>Achievements, leaderboards and cloud saves</dd>
+                    <dt>Links</dt><dd><a href="https://store.steampowered.com/app/4686590/Belt_Nine/" target="_blank" rel="noopener">Steam</a>, <a href="/beltnine/">website</a>, <a href="https://www.youtube.com/watch?v=5nHa-bEZmOY" target="_blank" rel="noopener">trailer</a>, <a href="https://beltnine.curzel.it">temporary free demo</a></dd>
+                    <dt>Contact</dt><dd><a href="mailto:saffo.montesi@gmail.com?subject=Belt%20Nine">saffo.montesi@gmail.com</a></dd>
+                </dl>
+            </section>
+
+            <section>
+                <h2>Descriptions</h2>
+                <p class="say">Copy, cut or rewrite these as you like.</p>
+                <h3>In one sentence</h3>
+                <p class="say">Belt Nine is a neon arcade shooter about running from your old employer in a stolen spaceship, and seeing how far you get.</p>
+                <h3>In a paragraph</h3>
+                <p class="say">Belt Nine is a forward-scrolling arcade shooter in the spirit of Zanac, drawn entirely in lines of neon light on black. You're on the run from the corps in a ship that isn't yours, sliding down a wormhole chain full of fighter squadrons, krakens and things that should not live in space. Stack power-ups, ride the turbo for score, and see how far one hull can carry you. The run never ends. You do.</p>
+                <h3>A bit longer</h3>
+                <p class="say">You used to work for the corps. Now you're running from them, in a ship that isn't yours, down a wormhole chain everyone calls the Belt.</p>
+                <p class="say">Belt Nine is a forward-scrolling arcade shooter in the spirit of Zanac, drawn entirely in lines of neon light on black. The ship flies on rails: you slide it across the lane, push it forward or ease it back, and shoot whatever comes down at you. There's no tutorial and there are no cutscenes. You press a button and the run starts.</p>
+                <p class="say">Each stage leads straight into the next, and it keeps getting harder. Power-ups stack, and every one shows on your hull, so a lucky ship ends up covered in cannon pods, orbiting sparks and ghost copies of itself. The faster you fly, the more you score. And at the end of every level the scroll brakes to a halt and something big comes for you.</p>
+            </section>
+
+            <section>
+                <h2>Features</h2>
+                <ul class="points">
+                    <li>An endless run, with no loading screens and no last stage</li>
+                    <li>Three lives, and dying costs you half your points</li>
+                    <li>Power-ups that stack, and show on your ship as they do</li>
+                    <li>A score multiplier that rewards flying too fast</li>
+                    <li>Whales, krakens and other wildlife that will not leave you alone</li>
+                    <li>Something big waiting at the end of every level</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Review keys and videos</h2>
+                <p class="say">Writing about the game or making a video, and want a review key? Send an email and say where your work can be found.</p>
+                <p class="say">Yes, you can stream Belt Nine, make videos about it and monetise them. No need to ask. The music belongs to the game, so there are no licensed tracks to worry about.</p>
+                <p class="say">Everything in this kit is free to use in articles, videos and posts about Belt Nine.</p>
+            </section>
+
+            <section>
+                <h2>Gameplay footage</h2>
+                <video controls preload="none" poster="thumbs/squadrons.webp" src="video/belt-nine-gameplay-landscape.mp4"></video>
+                <p class="say">25 seconds of gameplay set to music from the game, with no logos or captions added on top. Download it in <a href="video/belt-nine-gameplay-landscape.mp4" download>landscape</a> (1920×1080, 11 MB) or <a href="video/belt-nine-gameplay-vertical.mp4" download>vertical</a> (1080×1920, 9 MB).</p>
+            </section>
+
+            <section>
+                <h2>Screenshots</h2>
+                <div class="grid">
+                    <a href="screenshots/belt-nine-squadrons.png"><img src="thumbs/squadrons.webp" width="800" height="450" loading="lazy" alt="A squadron of violet fighters sweeping down the lane"></a>
+                    <a href="screenshots/belt-nine-station.png"><img src="thumbs/station.webp" width="800" height="450" loading="lazy" alt="A blue battle station among the rocks"></a>
+                    <a href="screenshots/belt-nine-mimic.png"><img src="thumbs/mimic.webp" width="800" height="450" loading="lazy" alt="A mimic, a rock that turns out to be a great stone face"></a>
+                    <a href="screenshots/belt-nine-elder.png"><img src="thumbs/elder.webp" width="800" height="450" loading="lazy" alt="An elder kraken with its red tentacles spread"></a>
+                    <a href="screenshots/belt-nine-whales.png"><img src="thumbs/whales.webp" width="800" height="450" loading="lazy" alt="A pod of whales crossing the lane in front of a planet"></a>
+                    <a href="screenshots/belt-nine-kraken.png"><img src="thumbs/kraken.webp" width="800" height="450" loading="lazy" alt="A kraken reaching for the green ship"></a>
+                    <a href="screenshots/belt-nine-angel.png"><img src="thumbs/angel.webp" width="800" height="450" loading="lazy" alt="The angel, a set of glowing rings"></a>
+                    <a href="screenshots/belt-nine-destroyer.png"><img src="thumbs/destroyer.webp" width="800" height="450" loading="lazy" alt="A destroyer at the end of the lane"></a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Logo and art</h2>
+                <div class="grid art">
+                    <a href="art/belt-nine-title-art.png"><img src="thumbs/title-art.webp" loading="lazy" alt=""><span>Title art</span></a>
+                    <a href="art/belt-nine-key-art-wide.png"><img src="thumbs/key-art-wide.webp" loading="lazy" alt=""><span>Key art, no text</span></a>
+                    <a href="art/belt-nine-key-art-tall.png"><img src="thumbs/key-art-tall.webp" loading="lazy" alt=""><span>Key art, tall, no text</span></a>
+                    <a href="art/belt-nine-logo-transparent.png"><img src="thumbs/logo.webp" loading="lazy" alt=""><span>Logo, transparent</span></a>
+                    <a href="art/belt-nine-icon.png"><img src="thumbs/icon.webp" loading="lazy" alt=""><span>Icon</span></a>
+                </div>
+            </section>
+
+            <section>
+                <h2>How it's made</h2>
+                <p class="say">Belt Nine runs on a home-made 3D engine written in plain JavaScript, with no off-the-shelf game engine underneath.</p>
+                <p class="say">The rocks, the planets and the soundtrack are generated by code. There's no recorded music in the game. A small sequencer, also home-made, plays every note.</p>
+            </section>
+
+            <section>
+                <h2>Who makes it</h2>
+                <p class="say">Hidden Mugs is the name Federico Curzel makes games under. Federico is a software engineer who has spent most of a career on iOS apps, and who also made Little Planets, SneakBit and Retro Deck.</p>
+            </section>
+        </div>
+
+        <div class="foot">
+            <ul class="links">
+                <li class="rule">&copy; Federico Curzel</li>
+                <li><a href="/beltnine/">Belt Nine</a></li>
+                <li><a href="https://store.steampowered.com/app/4686590/Belt_Nine/" target="_blank" rel="noopener">Steam</a></li>
+                <li><a href="https://www.youtube.com/@HiddenMugs" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://x.com/HiddenMugs" target="_blank" rel="noopener">X</a></li>
+            </ul>
+        </div>
+    </main>
+</body>
+
+</html>
