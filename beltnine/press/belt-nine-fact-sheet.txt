@@ -28,7 +28,7 @@ Belt Nine is an endless arcade space shooter with neon vector graphics. You used
 
 The ship flies forward by itself, with the camera behind it. You move left and right, speed up, slow down and shoot. Going faster multiplies your score, and there's a turbo if you want to go even faster. There are also a lot of rocks.
 
-There are 14 power-ups, including twin guns, homing shots, chain lightning and a shield. Each has three levels, so picking up the same one again makes it stronger. You can see them all on the ship, so after a good run it looks a bit ridiculous.
+There are lots of power-ups, including twin guns, homing shots, chain lightning and a shield. Picking up the same one again makes it stronger. You can see them all on the ship, so after a good run it looks a bit ridiculous.
 
 Besides the fighters chasing you, there are whales, leviathans big enough to swallow them and krakens. The baby krakens jump on your ship and eat your power-ups until you swerve hard enough to shake them off. There are also angels. Don't look at them.
 
@@ -38,7 +38,7 @@ You have three lives. When you die, you lose a life and half your points, and yo
 
 FEATURES
 - Endless levels, with a boss at the end of each one
-- 14 power-ups, and they all show on the ship
+- Lots of power-ups, and they all show on the ship
 - The faster you fly, the more points you get
 - Three lives per run
 - Leaderboards, achievements and cloud saves on Steam
