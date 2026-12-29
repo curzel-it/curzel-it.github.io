@@ -1,0 +1,369 @@
+/* Shared by /beltnine/ and /beltnine/press/. The look is the game's own: colours from its
+   src/palette.js, and the menu frame, neon lettering and gauges from its style.css. */
+:root {
+    --bg: #06080c;
+    --ink: #e2ecf7;
+    --light: #fff;
+    --laser: #5cff7a;
+    --laser-ink: #123318;
+    --item: #48e2e2;
+    --warp: #9c92fa;
+    --danger: #ff4a4a;
+    --hold: #c8e650;
+    --gun: #4a80ff;
+    --boost: #ffcd3c;
+    --comet: #96dcff;
+
+    --dim: color-mix(in srgb, var(--ink) 62%, var(--bg));
+    --hair: color-mix(in srgb, var(--ink) 30%, var(--bg));
+    --scan: color-mix(in srgb, var(--ink) 5%, transparent);
+    --veil: color-mix(in srgb, var(--bg) 92%, transparent);
+
+    --line: 2px;
+    --gap: 8px;
+    --font: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' shape-rendering='crispEdges'%3E%3Crect x='474' y='382' width='1' height='1' fill='%23576894'/%3E%3Crect x='141' y='190' width='1' height='1' fill='%23fac993'/%3E%3Crect x='6' y='346' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='474' y='82' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='567' y='41' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='173' y='462' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='160' y='172' width='1' height='1' fill='%23576894'/%3E%3Crect x='52' y='113' width='1' height='1' fill='%23576894'/%3E%3Crect x='518' y='64' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='764' y='104' width='1' height='1' fill='%23576894'/%3E%3Crect x='209' y='229' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='89' y='273' width='1' height='1' fill='%23576894'/%3E%3Crect x='406' y='287' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='44' y='204' width='1' height='1' fill='%23576894'/%3E%3Crect x='421' y='56' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='503' y='142' width='1' height='1' fill='%23576894'/%3E%3Crect x='242' y='434' width='1' height='1' fill='%23576894'/%3E%3Crect x='611' y='3' width='1' height='1' fill='%23576894'/%3E%3Crect x='782' y='592' width='1' height='1' fill='%23576894'/%3E%3Crect x='207' y='338' width='1' height='1' fill='%23576894'/%3E%3Crect x='85' y='136' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='17' y='512' width='1' height='1' fill='%23576894'/%3E%3Crect x='586' y='508' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='202' y='430' width='1' height='1' fill='%23576894'/%3E%3Crect x='407' y='196' width='1' height='1' fill='%23fac993'/%3E%3Crect x='783' y='95' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='148' y='176' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='736' y='42' width='1' height='1' fill='%23576894'/%3E%3Crect x='276' y='568' width='1' height='1' fill='%23fac993'/%3E%3Crect x='620' y='152' width='1' height='1' fill='%23576894'/%3E%3Crect x='754' y='589' width='1' height='1' fill='%23576894'/%3E%3Crect x='124' y='412' width='1' height='1' fill='%23576894'/%3E%3Crect x='165' y='517' width='1' height='1' fill='%23576894'/%3E%3Crect x='753' y='374' width='1' height='1' fill='%23fac993'/%3E%3Crect x='534' y='578' width='1' height='1' fill='%23576894'/%3E%3Crect x='355' y='112' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='374' y='462' width='1' height='1' fill='%23576894'/%3E%3Crect x='411' y='203' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='763' y='18' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='622' y='336' width='1' height='1' fill='%23576894'/%3E%3Crect x='443' y='114' width='1' height='1' fill='%23576894'/%3E%3Crect x='227' y='454' width='1' height='1' fill='%23576894'/%3E%3Crect x='332' y='90' width='1' height='1' fill='%23576894'/%3E%3Crect x='644' y='291' width='1' height='1' fill='%23576894'/%3E%3Crect x='529' y='56' width='1' height='1' fill='%23576894'/%3E%3Crect x='390' y='573' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='509' y='354' width='1' height='1' fill='%23576894'/%3E%3Crect x='579' y='67' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='663' y='236' width='1' height='1' fill='%23576894'/%3E%3Crect x='778' y='410' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='381' y='573' width='1' height='1' fill='%237f97c3'/%3E%3Crect x='142' y='297' width='1' height='1' fill='%23576894'/%3E%3Crect x='709' y='265' width='1' height='1' fill='%23576894'/%3E%3Crect x='51' y='176' width='1' height='1' fill='%23576894'/%3E%3Crect x='168' y='123' width='1' height='1' fill='%2397bdf7'/%3E%3Crect x='151' y='12' width='2' height='2' fill='%23576894'/%3E%3Crect x='62' y='461' width='2' height='2' fill='%23576894'/%3E%3Crect x='398' y='301' width='2' height='2' fill='%2397bdf7'/%3E%3Crect x='15' y='363' width='2' height='2' fill='%23576894'/%3E%3Crect x='144' y='492' width='2' height='2' fill='%2397bdf7'/%3E%3Crect x='284' y='140' width='2' height='2' fill='%23576894'/%3E%3Crect x='765' y='569' width='2' height='2' fill='%23576894'/%3E%3Crect x='712' y='120' width='2' height='2' fill='%23576894'/%3E%3Crect x='430' y='462' width='2' height='2' fill='%23576894'/%3E%3Crect x='720' y='575' width='2' height='2' fill='%237f97c3'/%3E%3Crect x='602' y='173' width='2' height='2' fill='%23fac993'/%3E%3Crect x='732' y='280' width='2' height='2' fill='%2397bdf7'/%3E%3Crect x='623' y='506' width='2' height='2' fill='%237f97c3'/%3E%3Crect x='101' y='49' width='2' height='2' fill='%23576894'/%3E%3Crect x='541' y='131' width='2' height='2' fill='%23576894'/%3E%3Crect x='644' y='86' width='2' height='2' fill='%23576894'/%3E%3Crect x='798' y='227' width='3' height='3' fill='%23576894'/%3E%3Crect x='207' y='180' width='3' height='3' fill='%237f97c3'/%3E%3Crect x='467' y='572' width='3' height='3' fill='%2397bdf7'/%3E%3C/svg%3E");
+}
+
+::selection { background: var(--laser); color: var(--laser-ink); }
+
+a { color: var(--item); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: var(--line) solid var(--laser); outline-offset: 3px; }
+
+/* White type in a tube of --c, with the game's cyan and red fringe. */
+.neon {
+    --c: var(--warp);
+    margin: 0;
+    color: var(--light);
+    font-weight: bold;
+    font-style: italic;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow:
+        0 0 3px var(--c),
+        0 0 12px var(--c),
+        0 0 28px var(--c),
+        0 0 60px var(--c),
+        -3px 0 0 color-mix(in srgb, var(--item) 70%, transparent),
+        3px 0 0 color-mix(in srgb, var(--danger) 70%, transparent);
+}
+
+/* ---- the title screen ---- */
+
+.hero {
+    position: relative;
+    height: min(56.25vw, 78svh);
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.hero picture, .hero picture img { display: block; width: 100%; height: 100%; }
+.hero picture img { object-fit: cover; object-position: 50% 60%; }
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent 75%, var(--bg));
+}
+
+.hero .banner {
+    position: absolute;
+    z-index: 1;
+    inset: clamp(64px, 6vw, 88px) 0 auto;
+    text-align: center;
+}
+
+.hero .neon {
+    font-size: clamp(2rem, 7vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+}
+
+.hero .what {
+    margin: 12px 16px 0;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg);
+}
+
+.hud {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 16px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.crumb { color: var(--dim); font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.crumb::before { content: "← "; }
+.crumb:hover { color: var(--ink); text-decoration: none; }
+
+/* Set like the game's score. */
+.score { text-align: right; color: var(--dim); font-size: 0.875rem; letter-spacing: 0.2em; }
+.score b {
+    display: block;
+    color: var(--hold);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 12px color-mix(in srgb, currentColor 60%, transparent);
+}
+
+/* ---- the menu frame ---- */
+
+.plate {
+    max-width: 960px;
+    margin: 32px auto;
+    background: var(--veil) repeating-linear-gradient(to bottom, var(--scan) 0 1px, transparent 1px 3px);
+    border: var(--line) solid var(--ink);
+    box-shadow: 0 0 0 var(--line) var(--bg), 0 0 0 calc(var(--line) * 2) var(--dim);
+}
+
+.hero + .plate { position: relative; z-index: 1; margin-top: 0; }
+
+.masthead {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 24px;
+    border-bottom: var(--line) solid var(--ink);
+}
+
+.masthead .neon { font-size: clamp(1.4rem, 5vw, 2.2rem); line-height: 1.2; letter-spacing: 0.24em; }
+.masthead .crumb { margin-left: auto; }
+
+.body { padding: 8px 24px 32px; }
+
+section { margin: 40px 0; }
+section:first-child { margin-top: 24px; }
+
+p { margin: 0; }
+p + p { margin-top: 12px; }
+.lede { font-size: 1.125rem; }
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 14px;
+    color: var(--warp);
+    font-size: 1.125rem;
+    font-style: italic;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--warp) 60%, transparent);
+}
+
+h2::after { content: ""; flex: 1; border-bottom: var(--line) solid var(--hair); }
+
+h3 { margin: 24px 0 6px; color: var(--ink); font-size: 1rem; }
+
+/* ---- buttons ---- */
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 20px;
+    border: var(--line) solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.btn svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.btn:hover { background: var(--ink); color: var(--bg); text-decoration: none; }
+
+.btn.go {
+    border-color: var(--laser);
+    background: var(--laser);
+    color: var(--laser-ink);
+    font-weight: bold;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--laser) 45%, transparent);
+}
+
+.btn.go:hover { border-color: var(--light); background: var(--light); }
+
+/* ---- release notes, one row each ---- */
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.facts dt { color: var(--dim); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Power-ups wear the colour they have in the game. */
+.pw-guns { color: var(--gun); }
+.pw-homing { color: var(--warp); }
+.pw-chain { color: var(--comet); }
+.pw-shield { color: var(--boost); }
+
+/* ---- screenshots ---- */
+
+.viewport {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: var(--line) solid var(--ink);
+    background: var(--bg);
+}
+
+.carousel { display: flex; width: 100%; height: 100%; transition: transform 0.5s ease-in-out; }
+.carousel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.carousel-controls {
+    position: absolute;
+    inset: 50% 8px auto;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.carousel-controls button {
+    width: 44px;
+    height: 44px;
+    border: var(--line) solid var(--ink);
+    background: var(--veil);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.carousel-controls button:hover { background: var(--ink); color: var(--bg); }
+
+/* The ARMOR gauge, one cell per screenshot. */
+.dots {
+    display: flex;
+    width: max-content;
+    margin: 12px auto 0;
+    padding: 0 2px;
+    border: solid var(--ink);
+    border-width: 0 var(--line);
+}
+
+.dots button { width: 28px; height: 24px; padding: 4px 1px; border: 0; background: none; cursor: pointer; }
+.dots button::before { content: ""; display: block; height: 100%; background: var(--hair); }
+.dots button:hover::before { background: var(--dim); }
+.dots button[aria-current="true"]::before { background: var(--ink); }
+
+/* ---- questions, as menu rows ---- */
+
+.qa { border-left: 6px solid transparent; scroll-margin-block: 24px; }
+
+.qa summary {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: "+"; flex: 0 0 1ch; color: var(--laser); }
+.qa[open] > summary::before { content: "−"; }
+
+.qa:hover, .qa:focus-within, .qa:target { border-left-color: var(--laser); }
+.qa summary:hover, .qa:target { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+
+.qa .hash { margin-left: auto; color: var(--dim); }
+.qa .hash:hover { color: var(--laser); text-decoration: none; }
+.qa .answer { padding: 0 12px 14px calc(22px + 1ch); }
+
+/* ---- press kit ---- */
+
+.points { margin: 0; padding: 0; list-style: none; }
+.points li { padding-left: 2ch; text-indent: -2ch; }
+.points li + li { margin-top: 6px; }
+.points li::before { content: "- "; color: var(--laser); }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid.art { grid-template-columns: repeat(3, 1fr); }
+.grid a { color: var(--dim); font-size: 0.875rem; }
+.grid img { display: block; width: 100%; height: auto; border: var(--line) solid var(--hair); }
+.grid.art img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--bg); }
+.grid a:hover { color: var(--ink); }
+.grid a:hover img { border-color: var(--laser); }
+.grid span { display: block; padding-top: 4px; }
+
+video { display: block; width: 100%; aspect-ratio: 16 / 9; border: var(--line) solid var(--ink); background: var(--bg); }
+video + p { margin-top: 12px; }
+
+/* ---- footer ---- */
+
+.legend, .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 14px 24px;
+    border-top: var(--line) solid var(--hair);
+    list-style: none;
+    color: var(--dim);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+}
+
+.legend .key { margin-right: 4px; padding: 2px 6px; border: var(--line) solid var(--dim); color: var(--ink); }
+.links a { color: var(--dim); }
+.links a:hover { color: var(--ink); }
+.links .rule { margin-right: auto; }
+
+@media (max-width: 1000px) { .plate { margin-inline: 12px; } }
+
+@media (max-width: 700px) {
+    .hero { height: min(125vw, 74svh); }
+    .hero picture img { object-position: 50% 0; }
+    .hero .neon { letter-spacing: 0.18em; text-indent: 0.18em; }
+    .hero .what { font-size: 0.8rem; letter-spacing: 0.12em; }
+    .masthead, .body, .legend, .links { padding-left: 14px; padding-right: 14px; }
+    .masthead .crumb { margin-left: 0; }
+    .btn { flex: 1 1 100%; }
+    .links .rule { width: 100%; }
+    .facts { grid-template-columns: 1fr; gap: 0; }
+    .facts dd { margin-bottom: 10px; }
+    .grid.art { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) { .carousel { transition: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero .neon { animation: strike 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+}
+
+/* The tube striking, as each title does in the game. */
+@keyframes strike {
+    0% { opacity: 0; transform: scale(1.8) skewX(-18deg); filter: blur(6px) brightness(3); }
+    35% { opacity: 1; transform: scale(0.96); filter: none; }
+    48% { transform: translateX(-0.18em); }
+    60% { transform: translateX(0.12em); }
+    72% { transform: translateX(-0.06em); }
+    100% { opacity: 1; transform: none; }
+}

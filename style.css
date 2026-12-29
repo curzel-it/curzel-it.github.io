@@ -303,6 +303,7 @@ table tr td:last-child {
 }
 
 .play-badge svg { flex: 0 0 auto; }
+.download-links .play-badge .icon { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 0; }
 
 .play-badge .label {
     display: flex;

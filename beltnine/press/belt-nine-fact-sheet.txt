@@ -12,6 +12,7 @@ Languages: English and Italian
 Controls: Keyboard, mouse, controller or touch
 Steam features: Achievements, leaderboards and cloud saves
 Steam: https://store.steampowered.com/app/4686590/Belt_Nine/
+itch.io (free demo): https://hiddenmugs.itch.io/belt-nine
 Website: https://curzel.it/beltnine/
 Trailer: https://www.youtube.com/watch?v=5nHa-bEZmOY
 Contact: saffo.montesi@gmail.com
